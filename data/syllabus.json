@@ -1,0 +1,647 @@
+{
+  "year4": [
+    {
+      "title": "1. Physiotherapy in Neurology & Neurosurgery",
+      "modules": [
+        {
+          "label": "Module 1",
+          "title": "Functional Neuroanatomy & Evaluation",
+          "topics": [
+            {
+              "title": "Applied Neuroanatomy: Cerebral & spinal circulation, visual pathways, cerebellum, extrapyramidal tracts, plexuses & cranial nerves",
+              "url": "post.html?slug=applied-neuroanatomy-for-physiotherapists-bpt-notes",
+              "published": true
+            },
+            {
+              "title": "Clinical Neurological Examination: Higher mental functions, sensory testing, cranial nerves, tone, reflexes, pathological gaits & pediatric screening",
+              "url": "post.html?slug=clinical-neurological-examination-bpt-physiotherapy-notes",
+              "published": true
+            },
+            {
+              "title": "Neuro-Diagnostics & Outcome Measures: Interpretation of EMG, NCV, Evoked Potentials (VEP, SSEP, BAER), CT, MRI, PET & clinical scales",
+              "url": "post.html?slug=neurological-investigations-and-outcome-measures-bpt-notes",
+              "published": true
+            }
+          ]
+        },
+        {
+          "label": "Module 2",
+          "title": "Congenital & Developmental Disorders",
+          "topics": [
+            {
+              "title": "Cerebral Palsy (CP): Etiology, clinical classification (Spastic, Dyskinetic, Ataxic), GMFCS levels & Physiotherapy management",
+              "url": "post.html?slug=cerebral-palsy-types-and-physiotherapy-management-bpt-notes",
+              "published": true
+            },
+            {
+              "title": "Spina Bifida & Neural Tube Defects: Occulta, Meningocele, Myelomeningocele, motor level outcomes & Physiotherapy management",
+              "url": "post.html?slug=spina-bifida-and-neural-tube-defects-physiotherapy-notes",
+              "published": true
+            },
+            {
+              "title": "Hydrocephalus & Down Syndrome (Trisomy 21): CSF dynamics, VP shunts, atlantoaxial instability precautions & Physiotherapy",
+              "url": "post.html?slug=hydrocephalus-and-down-syndrome-physiotherapy-management-notes",
+              "published": true
+            },
+            {
+              "title": "Hindbrain & Craniovertebral Anomalies: Arnold-Chiari Malformation, Dandy-Walker Syndrome & CV junction anomalies",
+              "url": "post.html?slug=hindbrain-and-craniovertebral-junction-anomalies-physiotherapy-notes",
+              "published": true
+            }
+          ]
+        },
+        {
+          "label": "Module 3",
+          "title": "Vascular, Traumatic & Demyelinating CNS",
+          "topics": [
+            {
+              "title": "Cerebrovascular Accidents (Stroke): Ischemic & hemorrhagic vascular syndromes, Brunnstrom stages & phase-wise Physiotherapy",
+              "url": "post.html?slug=cerebrovascular-accidents-stroke-physiotherapy-management-notes",
+              "published": true
+            },
+            {
+              "title": "Traumatic Brain Injury (TBI): Primary/secondary brain injury, GCS, Rancho Los Amigos (RLAS) levels & Physiotherapy management",
+              "url": "post.html?slug=traumatic-brain-injury-tbi-physiotherapy-management-notes",
+              "published": true
+            },
+            {
+              "title": "Spinal Cord Injury (SCI): Spinal vs. neurogenic shock, ASIA scale, incomplete cord syndromes, autonomic dysreflexia & PT rehab",
+              "url": "post.html?slug=spinal-cord-injury-sci-physiotherapy-management-notes",
+              "published": true
+            },
+            {
+              "title": "Demyelinating & Cord Pathologies: Multiple Sclerosis (MS), ADEM, Transverse Myelitis & Syringomyelia",
+              "url": "post.html?slug=demyelinating-and-cord-pathologies-ms-adem-transverse-myelitis-syringomyelia-notes",
+              "published": true
+            },
+            {
+              "title": "CNS Infections (Part 1): Meningitis (Bacterial, Viral, TBM), Encephalitis (HSV & Japanese) & Brain Abscess",
+              "url": "post.html?slug=cns-infections-meningitis-encephalitis-brain-abscess-physiotherapy-notes",
+              "published": true
+            },
+            {
+              "title": "Poliomyelitis & Post-Polio Syndrome (PPS): Anterior horn cell LMN paralysis, deformities, orthotics & non-fatiguing PT",
+              "url": "post.html?slug=poliomyelitis-acute-anterior-polio-post-polio-syndrome-physiotherapy-notes",
+              "published": true
+            },
+            {
+              "title": "Neuro-TB & Tabes Dorsalis: Pott's Spine (Kumar's stages), Intracranial Tuberculoma, Neurosyphilis & Frenkel's exercises",
+              "url": "post.html?slug=neuro-tb-potts-spine-tabes-dorsalis-physiotherapy-management-notes",
+              "published": true
+            }
+          ]
+        },
+        {
+          "label": "Module 4",
+          "title": "Neurodegenerative & Movement Disorders",
+          "topics": [
+            {
+              "title": "Basal Ganglia & Extrapyramidal Movement Disorders: Parkinson's Disease, Huntington's Chorea, Dystonia, Athetosis & Physiotherapy",
+              "url": "post.html?slug=basal-ganglia-and-extrapyramidal-movement-disorders-physiotherapy-notes",
+              "published": true
+            },
+            {
+              "title": "Motor Neuron Disease (MND / ALS) & Dementia (Alzheimer's, Lewy Body): Pathology, clinical stages & Physiotherapy management",
+              "url": "post.html?slug=motor-neuron-disease-mnd-als-and-dementia-alzheimers-lewy-body-physiotherapy-notes",
+              "published": true
+            },
+            {
+              "title": "Neuromuscular Junction, Ataxia & Vestibular Care: Myasthenia Gravis, Myopathies, Ataxia, Epilepsy, Vestibular dysfunction & brain herniation",
+              "url": "post.html?slug=myasthenia-gravis-myopathies-ataxia-epilepsy-vestibular-brain-herniation-notes",
+              "published": true
+            }
+          ]
+        },
+        {
+          "label": "Module 5",
+          "title": "Peripheral Nerves & Neurosurgical Care",
+          "topics": [
+            {
+              "title": "Peripheral Neuropathies & Cranial Palsies: Peripheral nerve injuries, Guillain-Barré Syndrome (GBS), Diabetic Neuropathy, Bell's Palsy & Trigeminal Neuralgia",
+              "url": "post.html?slug=peripheral-nerve-injuries-gbs-diabetic-neuropathy-bells-palsy-trigeminal-neuralgia-notes",
+              "published": true
+            },
+            {
+              "title": "Muscle Disorders & Neurosurgery Rehab: Muscular Dystrophy (DMD, BMD, FSHD) & Intracranial / Spinal Cord Tumors",
+              "url": "post.html?slug=muscular-dystrophy-and-intracranial-spinal-tumors-neurosurgery-rehab-notes",
+              "published": true
+            },
+            {
+              "title": "Pre/Post-Op Neurosurgical Rehabilitation & Neurosurgical ICU Care: ICP/CPP/EVD precautions, ventilator chest PT & early mobilization",
+              "url": "post.html?slug=pre-post-op-neurosurgical-rehab-and-neurosurgical-icu-care-notes",
+              "published": true
+            }
+          ]
+        },
+        {
+          "label": "Module 6",
+          "title": "Neurorehabilitation Approaches & Tech",
+          "topics": [
+            {
+              "title": "Therapeutic Facilitation Concepts: Bobath (NDT), Brunnstrom, Motor Relearning Programme (MRP), Rood's Approach, PNF & Sensory Integration",
+              "url": "post.html?slug=therapeutic-facilitation-concepts-bobath-brunnstrom-mrp-roods-pnf-sensory-integration",
+              "published": true
+            },
+            {
+              "title": "Modern Neuro-Rehab Innovations: Applied neuroplasticity, Evidence-Based Practice, Robotics, Virtual Reality (VR) & AI in rehabilitation",
+              "url": "post.html?slug=modern-neurorehab-innovations-applied-neuroplasticity-ebp-robotics-vr-ai-notes",
+              "published": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "2. Physiotherapy in General Medical & Pediatric Conditions",
+      "modules": [
+        {
+          "label": "Module 1",
+          "title": "General Medicine, Metabolic & Skin Care",
+          "topics": [
+            {
+              "title": "Edema & Systemic Disorders: Classification & management of edema, obesity, non-articular rheumatism & connective tissue disorders",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Deficiency & Bone Metabolic Conditions: Rickets, Osteomalacia, Osteoporosis & Vitamin deficiency syndromes",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Dermatological & Infectious Conditions: Psoriasis, Acne, Alopecia, Vitiligo/Leucoderma, Leprosy & STDs",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 2",
+          "title": "Respiratory Pathophysiology & Chest Rehab",
+          "topics": [
+            {
+              "title": "Pulmonary Assessment: Mechanics of respiration, chest auscultation & Pulmonary Function Testing (PFT)",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Chronic & Acute Lung Diseases: COPD, Bronchial Asthma, Bronchiectasis, Emphysema, Lung Abscess, Pneumonia, Pleurisy & Empyema",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Thoracic Deformities & Procedures: Diaphragmatic/vocal cord palsy, chest wall deformities, segmentectomy, wedge resection, pleurodesis & decortication",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 3",
+          "title": "Cardiovascular & Vascular Rehabilitation",
+          "topics": [
+            {
+              "title": "Cardiac Pathologies: Coronary Artery Disease (CAD), Myocardial Infarction (MI), Congestive Heart Failure (CHF), Hypertension, Valvular disease & Cardiomyopathies",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Vascular & Post-Cardiac Rehab: Peripheral Arterial Disease (PAD), Deep Vein Thrombosis (DVT), Gangrene & post-CABG/valve replacement rehab",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 4",
+          "title": "Pediatric & Geriatric Physiotherapy",
+          "topics": [
+            {
+              "title": "Pediatric Care: Congenital, hereditary, metabolic, musculoskeletal & neurological disorders in childhood",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Geriatric Rehabilitation: Multisystem age-related changes, somatosensory decline, fall/injury prevention & functional independence in older adults",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 5",
+          "title": "Psychiatric & Psychosomatic Care",
+          "topics": [
+            {
+              "title": "Mental Health & Movement Therapy: Physiotherapy role in Senile Dementia, Psychosis & Psychoneurosis",
+              "url": "",
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Physiotherapy in Surgical, Burn & Women's Health Conditions",
+      "modules": [
+        {
+          "label": "Module 1",
+          "title": "Surgical Principles & ICU Care",
+          "topics": [
+            {
+              "title": "Peri-Operative Foundations: Pre- and post-surgical physiotherapy goals, pain modulation & early mobilization",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Critical Care & Airway Clearance: Postural drainage, bronchial hygiene & physiotherapy for patients on mechanical ventilators",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 2",
+          "title": "Thoracic, Abdominal & Oncology Surgeries",
+          "topics": [
+            {
+              "title": "Thoracic Surgery Rehab: Pre/post-op management for Thoracotomy, Lobectomy, Pneumonectomy, Thoracoplasty & Decortication",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Abdominal & Breast Surgeries: Herniorrhaphy, Nephrectomy, major abdominal incisions & Radical Mastectomy (lymphedema care)",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Post-Op Complications: Prevention & management of Atelectasis, Pneumothorax & respiratory compromise",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 3",
+          "title": "Cardiothoracic & Vascular Surgery",
+          "topics": [
+            {
+              "title": "Cardiac & Vascular Rehab: Principles of cardiac rehabilitation and pre/post-op physiotherapy in adult & pediatric cardiac/vascular surgeries",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 4",
+          "title": "Burns, Wound Healing & Hand Reconstruction",
+          "topics": [
+            {
+              "title": "Burn & Wound Rehabilitation: Burn classification, contracture prevention, scar care, wound healing & pre/post-op skin grafting rehab",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Hand Reconstruction: Post-operative physiotherapy following reconstructive surgeries of the hand",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 5",
+          "title": "Obstetrics, Gynecology & Pelvic Floor",
+          "topics": [
+            {
+              "title": "Maternal & Women's Health: Antenatal & postnatal exercise programs, Stress Urinary Incontinence, Uterine Prolapse & Pelvic Inflammatory Disease (PID)",
+              "url": "",
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. Physiotherapy in Orthopaedic & Traumatology Conditions",
+      "modules": [
+        {
+          "label": "Module 1",
+          "title": "Orthopaedic SOAP Assessment",
+          "topics": [
+            {
+              "title": "Subjective & Pain Evaluation: History taking, informed consent, pain characteristics, aggravating/relieving factors & case documentation",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Objective & Special Examination: Posture, gait, swelling, limb length, ROM, MMT, muscle tightness, dermatomes/myotomes & special tests",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 2",
+          "title": "Orthopaedic Surgical Principles",
+          "topics": [
+            {
+              "title": "Reconstructive Procedures: Arthroplasty (partial/total), Osteotomy, Arthrodesis, Tendon transfers, Soft-tissue releases, Arthroscopy, Synovectomy & External fixators",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 3",
+          "title": "Arthritis, Bone Infections & Metabolic Bone",
+          "topics": [
+            {
+              "title": "Degenerative & Inflammatory Joint Diseases: Osteoarthritis, Rheumatoid Arthritis, Ankylosing Spondylitis, Gout & Frozen Shoulder",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Infective & Pediatric/Metabolic Bone Disorders: Osteomyelitis, Septic arthritis, TB spine/joints, Perthes, SCFE, AVN, Rickets & Osteomalacia",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 4",
+          "title": "Extremity Trauma, Surgeries & Deformities",
+          "topics": [
+            {
+              "title": "Fracture Biomechanics & Complications: Fracture classification, healing stages, non-union/malunion, Compartment Syndrome & CRPS/RSD",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Upper Quadrant Trauma & Rehab: Shoulder instability, impingement, rotator cuff tears, AC joint injuries, TOS, Carpal Tunnel, tendon repairs & joint replacements",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Lower Quadrant Trauma & Deformities: Hip/knee/ankle fractures, ACL/PCL & meniscal surgeries, TKR, THR, CTEV, DDH, pes planus/cavus & genu varum/valgum",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 5",
+          "title": "Spine Pathologies & Amputation Rehab",
+          "topics": [
+            {
+              "title": "Spinal Trauma & Degenerative Disorders: Spinal fractures (with/without SCI), PIVD, Spondylosis, Spondylolisthesis, Canal Stenosis, SI dysfunction, Scoliosis & Kyphosis",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Upper & Lower Limb Amputations: Amputation levels, stump bandaging, pre/post-prosthetic training, prosthetic checkout & complication care",
+              "url": "",
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5. Rehabilitation Sciences, Orthotics, Ethics & Community Care",
+      "modules": [
+        {
+          "label": "Module 1",
+          "title": "Prosthetics, Orthotics & Mobility Aids",
+          "topics": [
+            {
+              "title": "Orthotic & Prosthetic Principles: Design & prescription of upper-limb, lower-limb & spinal orthoses, POP casting & thermolabile materials",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Assistive Devices & Footwear: Prescription of wheelchairs, ambulatory walking aids & therapeutic footwear modifications",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 2",
+          "title": "Professional Ethics & Medico-Legal Laws",
+          "topics": [
+            {
+              "title": "Clinical Ethics & Legal Liability: Code of professional conduct, medico-legal obligations, patient rights & healthcare disability policies",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 3",
+          "title": "Functional Outcome Scales",
+          "topics": [
+            {
+              "title": "Standardized Assessment Tools: Clinical application of Functional Independence Measure (FIM), GMFM, PEDI & functional disability scales",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 4",
+          "title": "Women's Wellness & Child Health",
+          "topics": [
+            {
+              "title": "Community & Preventive Health: Social & legal factors impacting women's physical function, breastfeeding & child immunization awareness",
+              "url": "",
+              "published": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. Sports Physiotherapy & Athletic Rehabilitation",
+      "modules": [
+        {
+          "label": "Module 1",
+          "title": "Pre-Exercise Screening, Fitness & Nutrition",
+          "topics": [
+            {
+              "title": "Athletic Conditioning & Nutrition: Pre-participation evaluation, sports diet & hydration principles",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Fitness Component Testing: Measurement of muscular strength, muscular endurance, flexibility & aerobic exercise endurance",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 2",
+          "title": "Spine, Lower Limb & Head Sports Injuries",
+          "topics": [
+            {
+              "title": "Axial & Pelvic Sports Injuries: PIVD, cervical whiplash, facet syndrome, kissing spine, SI dysfunction & osteitis pubis",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Hip, Thigh & Knee Injuries: Muscle strains, piriformis & ITB syndrome, ACL/PCL/MCL/meniscal tears, patellofemoral pain, chondromalacia & jumper's knee",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Leg, Ankle, Foot & Maxillofacial Trauma: Shin splints, Achilles tendinopathy/rupture, ankle sprain, plantar fasciitis, turf toe & helmet compression",
+              "url": "",
+              "published": false
+            }
+          ]
+        },
+        {
+          "label": "Module 3",
+          "title": "Upper Limb Injuries & Special Populations",
+          "topics": [
+            {
+              "title": "Upper Quadrant Sports Pathologies: Shoulder instability, rotator cuff & biceps/pectoralis tears, scapular dyskinesis, AC joint sprains, tennis/golfer's elbow & gamekeeper's thumb",
+              "url": "",
+              "published": false
+            },
+            {
+              "title": "Injury Prevention & Special Athletes: Return-to-sport protocols, Female Athlete Triad, pediatric athletes & elderly athlete exercise guidelines",
+              "url": "",
+              "published": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "otherYears": [
+    {
+      "year": "First Year",
+      "title": "First Year BPT",
+      "subtitle": "Foundational medical sciences, human anatomy, physiology, biochemistry, and introductory biomechanics.",
+      "subjects": [
+        {
+          "name": "Human Anatomy",
+          "topics": [
+            "Upper & lower limb osteology and myology",
+            "Brachial plexus, lumbar & sacral plexuses",
+            "Neuroanatomy: brain, brainstem & spinal tracts",
+            "Cardiorespiratory & visceral anatomy"
+          ]
+        },
+        {
+          "name": "Human Physiology",
+          "topics": [
+            "Neuromuscular junction & muscle contraction",
+            "Cardiovascular dynamics & ECG basics",
+            "Respiratory mechanics & gas exchange",
+            "Autonomic nervous system & pain pathways"
+          ]
+        },
+        {
+          "name": "Biochemistry & Nutrition",
+          "topics": [
+            "Carbohydrate, lipid & protein metabolism",
+            "Vitamins, minerals & bone health",
+            "Energy systems in exercise & recovery"
+          ]
+        },
+        {
+          "name": "Psychology & Sociology",
+          "topics": [
+            "Patient communication & therapeutic rapport",
+            "Pain psychology & behavioral motivation",
+            "Healthcare sociology & community determinants"
+          ]
+        }
+      ]
+    },
+    {
+      "year": "Second Year",
+      "title": "Second Year BPT",
+      "subtitle": "Core physiotherapy sciences, exercise therapy, electrotherapy, pathology, microbiology, and pharmacology.",
+      "subjects": [
+        {
+          "name": "Exercise Therapy I",
+          "topics": [
+            "Universal goniometry & ROM documentation",
+            "Manual Muscle Testing (MMT) grading (0–5)",
+            "Active, passive & assisted movements",
+            "Relaxation, suspension therapy & posture analysis"
+          ]
+        },
+        {
+          "name": "Electrotherapy I",
+          "topics": [
+            "Low-frequency currents: TENS, NMES & Faradic",
+            "Medium-frequency: Interferential Therapy (IFT)",
+            "Superficial heating & cryotherapy modalities",
+            "Safety, contraindications & dosage parameters"
+          ]
+        },
+        {
+          "name": "Biomechanics & Kinesiology",
+          "topics": [
+            "Joint arthrokinematics (convex-concave rule)",
+            "Normal human gait cycle & pathomechanics",
+            "Spine, shoulder, hip & knee lever systems"
+          ]
+        },
+        {
+          "name": "Pathology, Microbiology & Pharmacology",
+          "topics": [
+            "Inflammation, tissue repair & wound healing",
+            "NSAIDs, muscle relaxants & corticosteroids",
+            "Infection control & aseptic clinic protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "year": "Third Year",
+      "title": "Third Year BPT",
+      "subtitle": "Clinical medicine, surgery, orthopedics, advanced electrotherapy, and evidence-based special testing.",
+      "subjects": [
+        {
+          "name": "Clinical Orthopedics & Traumatology",
+          "topics": [
+            "Fracture healing, complications & rehab stages",
+            "Joint sprains, tendinopathies & instability",
+            "Degenerative & inflammatory arthropathies (OA, RA, AS)",
+            "Cervical & lumbar disc pathologies"
+          ]
+        },
+        {
+          "name": "General Medicine & Neurology Basics",
+          "topics": [
+            "Stroke, spinal cord & peripheral nerve lesions",
+            "Respiratory disorders: asthma, COPD & bronchitis",
+            "Cardiac risk factors & metabolic conditions"
+          ]
+        },
+        {
+          "name": "Special Tests & Clinical Assessment",
+          "topics": [
+            "Neurodynamic tests: SLR, Slump & ULTT1",
+            "Cervical & lumbar compression tests (Spurling)",
+            "Carpal tunnel (Tinel & Phalen), Romberg & Babinski",
+            "Vestibular testing (Dix-Hallpike) & meningism signs"
+          ]
+        },
+        {
+          "name": "Exercise Therapy II & Research Basics",
+          "topics": [
+            "PNF patterns, balance & coordination training",
+            "Aquatic & proprioceptive rehabilitation",
+            "Biostatistics & evidence-based practice (EBP)"
+          ]
+        }
+      ]
+    }
+  ]
+}
