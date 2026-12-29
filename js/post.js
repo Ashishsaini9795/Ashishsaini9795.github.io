@@ -53,8 +53,9 @@
     return;
   }
 
-  // Update SEO metadata & JSON-LD schema dynamically
-  const canonicalUrl = 'https://drphysioiq.me/post.html?slug=' + encodeURIComponent(post.slug);
+  // Update SEO metadata & JSON-LD schema dynamically (works on both github.io preview and custom domain)
+  const siteOrigin = location.origin || 'https://ashishsaini9795.github.io';
+  const canonicalUrl = siteOrigin + '/post.html?slug=' + encodeURIComponent(post.slug);
   document.title = post.title + ' | DrPhysioIQ';
   const descMeta = document.querySelector('meta[name="description"]');
   if (descMeta) descMeta.setAttribute('content', post.excerpt);
@@ -67,7 +68,7 @@
   const ogUrl = document.querySelector('meta[property="og:url"]');
   if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
   const ogImg = document.querySelector('meta[property="og:image"]');
-  if (ogImg) ogImg.setAttribute('content', 'https://drphysioiq.me/' + post.image);
+  if (ogImg) ogImg.setAttribute('content', siteOrigin + '/' + post.image);
 
   const schemaEl = document.createElement('script');
   schemaEl.type = 'application/ld+json';
@@ -76,11 +77,11 @@
     '@type': 'MedicalWebPage',
     headline: post.title,
     description: post.excerpt,
-    image: 'https://drphysioiq.me/' + post.image,
+    image: siteOrigin + '/' + post.image,
     datePublished: post.date,
     dateModified: post.updated || post.date,
     author: { '@type': 'Person', name: post.author },
-    publisher: { '@type': 'Organization', name: 'DrPhysioIQ', url: 'https://drphysioiq.me' },
+    publisher: { '@type': 'Organization', name: 'DrPhysioIQ', url: siteOrigin },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
   });
   document.head.appendChild(schemaEl);
