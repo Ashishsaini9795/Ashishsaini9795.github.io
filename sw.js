@@ -1,5 +1,5 @@
 /* DrPhysioIQ PWA Service Worker — Fast Offline-Ready Caching */
-const CACHE_NAME = 'drphysioiq-v4';
+const CACHE_NAME = 'drphysioiq-v5';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -8,7 +8,7 @@ const CORE_ASSETS = [
   '/post.html',
   '/about.html',
   '/contact.html',
-  '/css/style.css',
+  '/css/style.css?v=5',
   '/js/app.js',
   '/js/home.js',
   '/js/articles.js',
