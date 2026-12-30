@@ -150,6 +150,10 @@
 
   const bodyEl = document.getElementById('articleBody');
   if (bodyEl) {
+    // Strip redundant leading <h1> tags inside migrated Blogger post HTML
+    bodyEl.querySelectorAll('h1').forEach(function (innerH1) {
+      innerH1.remove();
+    });
     bodyEl.querySelectorAll('table').forEach(function (tbl) {
       if (!tbl.closest('.dp-table-scroll') && !tbl.closest('.table-wrap')) {
         const wrap = document.createElement('div');
