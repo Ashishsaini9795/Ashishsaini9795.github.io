@@ -2,29 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="theme-color" content="#0f766e"/>
-  <title>All Physiotherapy Articles &amp; Guides | DrPhysioIQ</title>
-  <meta name="description" content="Search and filter 89+ physiotherapy articles covering BPT final year notes, clinical special tests, sports injuries, orthopedics, and neuro-rehabilitation."/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <title>Articles | DrPhysioIQ</title>
+  <meta name="description" content="Browse 89+ physiotherapy articles, BPT final year notes, special tests, and rehab guides."/>
   <meta name="robots" content="index,follow,max-image-preview:large"/>
   <link rel="canonical" href="https://drphysioiq.me/articles.html"/>
 
-  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="DrPhysioIQ"/>
-  <meta property="og:title" content="All Physiotherapy Articles &amp; Guides | DrPhysioIQ"/>
-  <meta property="og:description" content="Search and filter 89+ physiotherapy articles covering BPT final year notes, clinical special tests, sports injuries, orthopedics, and neuro-rehabilitation."/>
+  <meta property="og:title" content="Articles | DrPhysioIQ"/>
+  <meta property="og:description" content="Browse 89+ physiotherapy articles, BPT final year notes, special tests, and rehab guides."/>
   <meta property="og:url" content="https://drphysioiq.me/articles.html"/>
   <meta property="og:image" content="https://drphysioiq.me/assets/images/hero-physio.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
 
-  <!-- PWA & Icons -->
   <link rel="manifest" href="manifest.json"/>
   <link rel="icon" href="favicon.ico" sizes="any"/>
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"/>
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"/>
 
-  <!-- Prevent theme flash -->
   <script>
     (function(){
       try {
@@ -35,14 +32,12 @@
     })();
   </script>
 
-  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-  <link rel="stylesheet" href="css/style.css?v=5"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="css/style.css?v=6"/>
 
-  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6MYLR1KMK"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -58,55 +53,40 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="DrPhysioIQ Home">
-        <span class="brand-mark">
-          <img src="assets/icons/icon.svg" alt="DrPhysioIQ logo" width="40" height="40"/>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Dr PHYSIO <span>iQ</span></span>
-          <span class="brand-tag">Learn &bull; Assess &bull; Rehabilitate</span>
-        </span>
+        <span class="brand-mark"><img src="assets/icons/icon.svg" alt="DrPhysioIQ" width="32" height="32"/></span>
+        <span class="brand-name">DrPhysio<span>IQ</span></span>
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="index.html" data-nav="home">Home</a>
-        <a href="articles.html" data-nav="articles">Articles</a>
         <a href="study-notes.html" data-nav="study-notes">Study Notes</a>
+        <a href="articles.html" data-nav="articles">Articles</a>
         <a href="about.html" data-nav="about">About</a>
         <a href="contact.html" data-nav="contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" title="Toggle theme">
-          <i class="fa-solid fa-moon"></i>
-        </button>
-        <a class="header-cta" href="study-notes.html">
-          Explore Library <i class="fa-solid fa-arrow-right"></i>
-        </a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
-          <i class="fa-solid fa-bars" id="menuToggleIcon"></i>
-        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
       </div>
     </div>
 
     <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-      <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i> Home</a>
-      <a href="articles.html" data-nav="articles"><i class="fa-solid fa-newspaper"></i> Articles</a>
-      <a href="study-notes.html" data-nav="study-notes"><i class="fa-solid fa-book-open"></i> Study Notes</a>
-      <a href="about.html" data-nav="about"><i class="fa-solid fa-circle-info"></i> About</a>
-      <a href="contact.html" data-nav="contact"><i class="fa-solid fa-envelope"></i> Contact</a>
-      <a href="privacy-policy.html"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a>
-      <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Terms</a>
-      <a href="disclaimer.html"><i class="fa-solid fa-triangle-exclamation"></i> Disclaimer</a>
+      <a href="index.html" data-nav="home"><svg class="ico" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg> Home</a>
+      <a href="study-notes.html" data-nav="study-notes"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> Study Notes</a>
+      <a href="articles.html" data-nav="articles"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg> Articles</a>
+      <a href="about.html" data-nav="about"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg> About</a>
+      <a href="contact.html" data-nav="contact"><svg class="ico" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Contact</a>
+      <a href="disclaimer.html"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Disclaimer</a>
     </nav>
   </header>
 
   <main id="mainContent">
     
-    <section class="page-hero">
+    <section class="page-head">
       <div class="wrap">
-        <div class="kicker">DrPhysioIQ Archive</div>
-        <h1>Articles &amp; Clinical Guides</h1>
-        <p>Browse, search, and filter all physiotherapy articles, BPT study notes, special tests, and evidence-based rehabilitation protocols.</p>
+        <h1>All Articles</h1>
+        <p>Search and filter all 89 physiotherapy guides, BPT notes, and special tests.</p>
       </div>
     </section>
 
@@ -114,34 +94,34 @@
       <div class="search-panel">
         <div class="search-panel-top">
           <div class="search-field">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <label class="sr-only" for="articlesSearchInput">Search all articles</label>
-            <input type="search" id="articlesSearchInput" placeholder="Search titles, conditions, special tests, BPT modules..." autocomplete="off"/>
-            <button type="button" class="search-clear" id="articlesSearchClear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="sr-only" for="articlesSearchInput">Search articles</label>
+            <input type="search" id="articlesSearchInput" placeholder="Search titles, conditions, tests..." autocomplete="off"/>
+            <button type="button" class="search-clear" id="articlesSearchClear" aria-label="Clear search"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
           </div>
           <label class="sr-only" for="yearFilter">Filter by BPT Year</label>
           <select class="filter-select" id="yearFilter">
-            <option value="All">All BPT Years</option>
-            <option value="Final Year">Final Year BPT</option>
-            <option value="Third Year">Third Year BPT</option>
-            <option value="Second Year">Second Year BPT</option>
-            <option value="First Year">First Year BPT</option>
+            <option value="All">All Years</option>
+            <option value="Final Year">Final Year</option>
+            <option value="Third Year">Third Year</option>
+            <option value="Second Year">Second Year</option>
+            <option value="First Year">First Year</option>
           </select>
           <label class="sr-only" for="sortSelect">Sort articles</label>
           <select class="filter-select" id="sortSelect">
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-            <option value="short">Shortest Read</option>
-            <option value="long">Most Detailed</option>
-            <option value="az">Title A–Z</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="short">Shortest</option>
+            <option value="long">Detailed</option>
+            <option value="az">A–Z</option>
           </select>
         </div>
-        <div class="chip-row" id="articlesCategoryChips" role="group" aria-label="Filter by category"></div>
+        <div class="chip-row" id="articlesCategoryChips" role="group" aria-label="Category filter"></div>
       </div>
 
-      <div class="results-meta" id="articlesResultsMeta">Loading articles&hellip;</div>
+      <div class="results-meta" id="articlesResultsMeta">Loading&hellip;</div>
       <div class="post-grid" id="articlesGrid">
-        <div class="loader-box" style="grid-column:1/-1;"><div class="spinner"></div>Loading articles&hellip;</div>
+        <div class="loader-box" style="grid-column:1/-1;"><div class="spinner"></div>Loading&hellip;</div>
       </div>
       <div class="pagination" id="articlesPagination" aria-label="Pagination"></div>
     </section>
@@ -150,75 +130,62 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-grid">
+      <div class="footer-top">
         <div class="footer-brand">
-          <h2>Dr PHYSIO <span>iQ</span></h2>
-          <p>
-            A physiotherapy education platform for BPT students, clinicians, and readers seeking structured notes, clinical special tests, and evidence-based rehabilitation guidance.
-          </p>
+          <a class="brand" href="index.html">
+            <span class="brand-mark"><img src="assets/icons/icon.svg" alt="DrPhysioIQ" width="28" height="28"/></span>
+            <span class="brand-name">DrPhysio<span>IQ</span></span>
+          </a>
+          <p>Clean BPT study notes, clinical special tests, and evidence-based physiotherapy guides.</p>
           <div class="footer-social" aria-label="Social links">
-            <a href="https://youtube.com/@drphysioiq" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="https://instagram.com/drphysioiq" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.linkedin.com/in/drashishsainipt" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://facebook.com/drphysioiq" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://whatsapp.com/channel/0029Vb9KsZYKQuJFVuP7pp0H" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://youtube.com/@drphysioiq" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://instagram.com/drphysioiq" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.linkedin.com/in/drashishsainipt" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5m0 0a3 3 0 0 1 6 0v5"/></svg></a>
+            <a href="https://facebook.com/drphysioiq" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://whatsapp.com/channel/0029Vb9KsZYKQuJFVuP7pp0H" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
           </div>
         </div>
 
         <div class="footer-col">
-          <h3>Study Library</h3>
+          <h3>Learn</h3>
           <div class="footer-links">
-            <a href="study-notes.html?year=First%20Year">First Year BPT</a>
-            <a href="study-notes.html?year=Second%20Year">Second Year BPT</a>
-            <a href="study-notes.html?year=Third%20Year">Third Year BPT</a>
-            <a href="study-notes.html?year=Final%20Year">Final Year BPT Syllabus</a>
-            <a href="articles.html?cat=Special%20Tests">Clinical Special Tests</a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h3>Explore</h3>
-          <div class="footer-links">
+            <a href="study-notes.html">BPT Syllabus</a>
             <a href="articles.html">All Articles</a>
-            <a href="articles.html?cat=Study%20Notes">BPT Study Notes</a>
-            <a href="articles.html?cat=Orthopedics">Orthopedics</a>
-            <a href="articles.html?cat=Sports%20Injury">Sports Injuries</a>
-            <a href="articles.html?cat=Neurology">Neurology Rehab</a>
+            <a href="articles.html?cat=Special%20Tests">Special Tests</a>
+            <a href="articles.html?cat=Study%20Notes">Neuro Notes</a>
           </div>
         </div>
 
         <div class="footer-col">
-          <h3>DrPhysioIQ</h3>
+          <h3>Info</h3>
           <div class="footer-links">
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact &amp; Feedback</a>
-            <a href="privacy-policy.html">Privacy Policy</a>
-            <a href="terms.html">Terms &amp; Conditions</a>
-            <a href="disclaimer.html">Medical Disclaimer</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy-policy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="disclaimer.html">Disclaimer</a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; <span data-year-now>2026</span> DrPhysioIQ (drphysioiq.me). All rights reserved.</p>
-        <a href="#top" id="footerBackTop">Back to Top &uarr;</a>
+        <span>&copy; <span data-year-now>2026</span> DrPhysioIQ &middot; drphysioiq.me</span>
+        <a href="#top" id="footerBackTop">Top <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m12 19V5m-7 7 7-7 7 7"/></svg></a>
       </div>
     </div>
   </footer>
 
-  <nav class="bottom-nav" aria-label="Quick mobile navigation">
-    <a href="index.html" data-nav="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
-    <a href="study-notes.html" data-nav="study-notes"><i class="fa-solid fa-graduation-cap"></i><span>Notes</span></a>
-    <a href="articles.html" data-nav="articles"><i class="fa-solid fa-newspaper"></i><span>Articles</span></a>
-    <a href="about.html" data-nav="about"><i class="fa-solid fa-circle-info"></i><span>About</span></a>
-    <a href="contact.html" data-nav="contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
+  <nav class="bottom-nav" aria-label="App navigation">
+    <a href="index.html" data-nav="home"><span class="bottom-nav-ico"><svg class="ico" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>Home</span></a>
+    <a href="study-notes.html" data-nav="study-notes"><span class="bottom-nav-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><span>Notes</span></a>
+    <a href="articles.html" data-nav="articles"><span class="bottom-nav-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span><span>Articles</span></a>
+    <a href="about.html" data-nav="about"><span class="bottom-nav-ico"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span><span>About</span></a>
+    <a href="contact.html" data-nav="contact"><span class="bottom-nav-ico"><svg class="ico" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>Contact</span></a>
   </nav>
 
-  <button type="button" id="backTop" aria-label="Back to top" title="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+  <button type="button" id="backTop" aria-label="Back to top" title="Back to top"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m12 19V5m-7 7 7-7 7 7"/></svg></button>
 
-  <script src="js/app.js"></script>
-  <script src="js/articles.js"></script>
+  <script src="js/app.js?v=6"></script>
+  <script src="js/articles.js?v=6"></script>
 </body>
 </html>

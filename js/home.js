@@ -1,5 +1,5 @@
 /* =========================================================================
-   DrPhysioIQ — Homepage Live Search, Category Filter & Featured Articles
+   DrPhysioIQ — Homepage Live Search, Category Filter & Exercise Strip
    ========================================================================= */
 
 (async function () {
@@ -14,6 +14,14 @@
   const statCount = document.getElementById('statTotalPosts');
   const statNotes = document.getElementById('statStudyNotes');
   const statTests = document.getElementById('statSpecialTests');
+  const exStrip = document.getElementById('homeExerciseStrip');
+
+  // Render 3 compact interactive animated exercise explanation cards
+  if (exStrip && window.DrExerciseAnim) {
+    exStrip.innerHTML = ['chin-tuck', 'sciatic-glide', 'shoulder-pendulum']
+      .map(function (k) { return window.DrExerciseAnim.renderCard(k, false); })
+      .join('');
+  }
 
   if (!grid) return;
 
@@ -23,22 +31,19 @@
   try {
     posts = await DP.loadPosts();
   } catch (err) {
-    grid.innerHTML = '<div class="empty-state"><i class="fa-solid fa-triangle-exclamation"></i><h3>Unable to load articles</h3><p>Please refresh the page or check your connection.</p></div>';
+    grid.innerHTML = '<div class="empty-state"><h3>Unable to load articles</h3><p>Please refresh the page.</p></div>';
     return;
   }
 
-  // Populate live counts
   if (statCount) statCount.textContent = String(posts.length);
   if (statNotes) statNotes.textContent = String(posts.filter(function (p) { return p.category === 'Study Notes'; }).length);
   if (statTests) statTests.textContent = String(posts.filter(function (p) { return p.category === 'Special Tests'; }).length);
 
-  // Build dynamic category chips
   const cats = ['All', 'Study Notes', 'Special Tests', 'Orthopedics', 'Sports Injury', 'Neurology', 'Rehabilitation'];
   if (chipRow) {
     chipRow.innerHTML = cats.map(function (cat) {
-      const count = cat === 'All' ? posts.length : posts.filter(function (p) { return p.category === cat; }).length;
       return '<button type="button" class="chip' + (cat === 'All' ? ' active' : '') + '" data-cat="' + DP.escapeHtml(cat) + '">' +
-        DP.escapeHtml(cat) + ' (' + count + ')</button>';
+        DP.escapeHtml(cat) + '</button>';
     }).join('');
 
     chipRow.addEventListener('click', function (e) {
@@ -57,18 +62,12 @@
 
     const filtered = DP.filterPosts(posts, q, activeCategory, 'All');
     const isDefault = !q && activeCategory === 'All';
-
-    // On default view show 9 curated/latest articles for snappy homepage balance
-    const toShow = isDefault ? filtered.slice(0, 9) : filtered.slice(0, 12);
+    const toShow = isDefault ? filtered.slice(0, 6) : filtered.slice(0, 12);
 
     if (metaEl) {
-      if (isDefault) {
-        metaEl.textContent = 'Showing 9 latest & featured articles out of ' + posts.length + ' total';
-      } else {
-        metaEl.textContent = filtered.length + ' matching article' + (filtered.length === 1 ? '' : 's') +
-          (q ? ' for "' + q + '"' : '') +
-          (activeCategory !== 'All' ? ' in ' + activeCategory : '');
-      }
+      metaEl.textContent = isDefault
+        ? 'Latest 6 of ' + posts.length + ' guides'
+        : filtered.length + ' result' + (filtered.length === 1 ? '' : 's') + (q ? ' for "' + q + '"' : '');
     }
 
     if (viewAllBtn) {
@@ -76,24 +75,21 @@
       if (q) params.set('q', q);
       if (activeCategory !== 'All') params.set('cat', activeCategory);
       viewAllBtn.href = 'articles.html' + (params.toString() ? '?' + params.toString() : '');
-      viewAllBtn.innerHTML = (isDefault ? 'View All ' + posts.length + ' Articles' : 'Open All ' + filtered.length + ' Results') + ' <i class="fa-solid fa-arrow-right"></i>';
+      viewAllBtn.innerHTML = (isDefault ? 'All ' + posts.length : 'See all ' + filtered.length) + ' ' + DP.ICONS.arrowRight;
     }
 
     if (!toShow.length) {
       grid.innerHTML = '<div class="empty-state">' +
-        '<i class="fa-solid fa-magnifying-glass"></i>' +
-        '<h3>No articles found</h3>' +
-        '<p>Try a broader keyword like "knee", "stroke", "SLR", "sciatica", or "shoulder".</p>' +
-        '<button type="button" class="btn btn-outline" id="homeResetFilter">Reset Filters</button>' +
+        '<h3>No matches found</h3>' +
+        '<p>Try "ACL", "SLR", "stroke", "sciatica", or "shoulder".</p>' +
+        '<button type="button" class="btn btn-outline" id="homeResetFilter">Clear</button>' +
       '</div>';
       const resetBtn = document.getElementById('homeResetFilter');
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
           if (searchInput) searchInput.value = '';
           activeCategory = 'All';
-          if (chipRow) {
-            chipRow.querySelectorAll('.chip').forEach(function (c, i) { c.classList.toggle('active', i === 0); });
-          }
+          if (chipRow) chipRow.querySelectorAll('.chip').forEach(function (c, i) { c.classList.toggle('active', i === 0); });
           render();
         });
       }
@@ -107,26 +103,13 @@
   if (searchInput) {
     searchInput.addEventListener('input', function () {
       clearTimeout(debounce);
-      debounce = setTimeout(render, 120);
+      debounce = setTimeout(render, 110);
     });
   }
   if (searchClear) {
     searchClear.addEventListener('click', function () {
-      if (searchInput) {
-        searchInput.value = '';
-        searchInput.focus();
-      }
+      if (searchInput) { searchInput.value = ''; searchInput.focus(); }
       render();
-    });
-  }
-
-  // Hero quick search jump
-  const heroSearchJump = document.getElementById('heroSearchBtn');
-  if (heroSearchJump && searchInput) {
-    heroSearchJump.addEventListener('click', function (e) {
-      e.preventDefault();
-      searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(function () { searchInput.focus(); }, 350);
     });
   }
 

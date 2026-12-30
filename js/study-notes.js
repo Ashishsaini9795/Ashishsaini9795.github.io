@@ -80,7 +80,7 @@
         html += '<div class="subject-block">' +
           '<button type="button" class="subject-header" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
             '<h3>' + DP.escapeHtml(subj.title) + '</h3>' +
-            '<i class="fa-solid ' + (isOpen ? 'fa-chevron-up' : 'fa-chevron-down') + '"></i>' +
+            '<span class="acc-chev">' + (isOpen ? DP.ICONS.chevronUp : DP.ICONS.chevronDown) + '</span>' +
           '</button>' +
           '<div class="subject-content"' + (isOpen ? '' : ' hidden') + '>';
 
@@ -118,7 +118,7 @@
           html += '<div class="subject-block">' +
             '<button type="button" class="subject-header" aria-expanded="true">' +
               '<h3>' + DP.escapeHtml(subj.name) + '</h3>' +
-              '<i class="fa-solid fa-chevron-up"></i>' +
+              '<span class="acc-chev">' + DP.ICONS.chevronUp + '</span>' +
             '</button>' +
             '<div class="subject-content"><div class="topic-list" style="margin-top:14px;">';
           topics.forEach(function (t, tIdx) {
@@ -164,8 +164,8 @@
       const expanded = hdr.getAttribute('aria-expanded') === 'true';
       hdr.setAttribute('aria-expanded', expanded ? 'false' : 'true');
       content.hidden = expanded;
-      const icon = hdr.querySelector('i');
-      if (icon) icon.className = 'fa-solid ' + (expanded ? 'fa-chevron-down' : 'fa-chevron-up');
+      const icon = hdr.querySelector('.acc-chev');
+      if (icon) icon.innerHTML = expanded ? DP.ICONS.chevronDown : DP.ICONS.chevronUp;
     }
   });
 

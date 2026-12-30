@@ -1,11 +1,23 @@
 /* =========================================================================
-   DrPhysioIQ — Shared App Utilities, Theme, Navigation, Data Loader & PWA
+   DrPhysioIQ — Shared App Utilities, Theme, Lucide Icons, Data Loader & PWA
    ========================================================================= */
 
 window.DrPhysio = (function () {
   'use strict';
 
   let cachedPosts = null;
+
+  const ICONS = {
+    sun: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    menu: '<svg class="ico" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
+    close: '<svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    clock: '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    arrowRight: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+    search: '<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    chevronDown: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+    chevronUp: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>'
+  };
 
   function escapeHtml(str) {
     return String(str == null ? '' : str)
@@ -19,11 +31,9 @@ window.DrPhysio = (function () {
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d171d' : '#0f766e');
-    document.querySelectorAll('[data-theme-toggle] i').forEach(function (icon) {
-      icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    });
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1318' : '#ffffff');
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
       btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
       btn.setAttribute('title', theme === 'dark' ? 'Light mode' : 'Dark mode');
     });
@@ -47,24 +57,22 @@ window.DrPhysio = (function () {
   function initNavigation() {
     const toggle = document.getElementById('menuToggle');
     const menu = document.getElementById('mobileMenu');
-    const icon = document.getElementById('menuToggleIcon');
 
     if (toggle && menu) {
       toggle.addEventListener('click', function () {
         const open = menu.classList.toggle('open');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (icon) icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        toggle.innerHTML = open ? ICONS.close : ICONS.menu;
       });
       menu.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
           menu.classList.remove('open');
           toggle.setAttribute('aria-expanded', 'false');
-          if (icon) icon.className = 'fa-solid fa-bars';
+          toggle.innerHTML = ICONS.menu;
         });
       });
     }
 
-    // Highlight active nav item
     const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     let activeKey = 'home';
     if (page === 'articles.html' || page === 'post.html') activeKey = 'articles';
@@ -91,7 +99,7 @@ window.DrPhysio = (function () {
 
     if (btn) {
       window.addEventListener('scroll', function () {
-        btn.classList.toggle('visible', window.scrollY > 380);
+        btn.classList.toggle('visible', window.scrollY > 360);
       }, { passive: true });
       btn.addEventListener('click', scrollTop);
     }
@@ -117,14 +125,12 @@ window.DrPhysio = (function () {
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(el._timer);
-    el._timer = setTimeout(function () {
-      el.classList.remove('show');
-    }, 2400);
+    el._timer = setTimeout(function () { el.classList.remove('show'); }, 2400);
   }
 
   async function loadPosts() {
     if (cachedPosts) return cachedPosts;
-    const res = await fetch('data/posts.json');
+    const res = await fetch('data/posts.json?v=6');
     if (!res.ok) throw new Error('Failed to load articles index');
     const data = await res.json();
     cachedPosts = data.posts || [];
@@ -149,8 +155,8 @@ window.DrPhysio = (function () {
           '<h3><a href="' + url + '">' + escapeHtml(post.title) + '</a></h3>' +
           '<p class="post-card-excerpt">' + escapeHtml(post.excerpt) + '</p>' +
           '<div class="post-card-footer">' +
-            '<span class="read-time"><i class="fa-regular fa-clock"></i> ' + post.readingTime + ' min read · ' + escapeHtml(post.dateFormatted) + '</span>' +
-            '<a class="read-more-link" href="' + url + '">Read <i class="fa-solid fa-arrow-right"></i></a>' +
+            '<span class="read-time">' + ICONS.clock + ' ' + post.readingTime + ' min · ' + escapeHtml(post.dateFormatted) + '</span>' +
+            '<a class="read-more-link" href="' + url + '">Read ' + ICONS.arrowRight + '</a>' +
           '</div>' +
         '</div>' +
       '</article>'
@@ -165,12 +171,8 @@ window.DrPhysio = (function () {
       if (year && year !== 'All' && p.bptYear !== year) return false;
       if (!terms.length) return true;
       const haystack = (
-        p.title + ' ' +
-        p.excerpt + ' ' +
-        p.category + ' ' +
-        p.bptYear + ' ' +
-        (p.module || '') + ' ' +
-        (p.labels || []).join(' ')
+        p.title + ' ' + p.excerpt + ' ' + p.category + ' ' + p.bptYear + ' ' +
+        (p.module || '') + ' ' + (p.labels || []).join(' ')
       ).toLowerCase();
       return terms.every(function (t) { return haystack.indexOf(t) !== -1; });
     });
@@ -199,6 +201,7 @@ window.DrPhysio = (function () {
   }
 
   return {
+    ICONS: ICONS,
     escapeHtml: escapeHtml,
     showToast: showToast,
     loadPosts: loadPosts,

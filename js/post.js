@@ -1,5 +1,5 @@
 /* =========================================================================
-   DrPhysioIQ — Dynamic Article Loader, Auto-TOC, Scroll-Spy & Reader Tools
+   DrPhysioIQ — Dynamic Article Loader, Auto-TOC, Exercise Motion & Reader
    ========================================================================= */
 
 (async function () {
@@ -18,7 +18,7 @@
   if (!articleEl) return;
 
   const params = new URLSearchParams(location.search);
-  let slug = params.get('slug');
+  const slug = params.get('slug');
 
   let posts = [];
   try {
@@ -28,13 +28,11 @@
     return;
   }
 
-  // Fallback to first featured article if no slug provided
-  let idx = slug ? posts.findIndex(function (p) { return p.slug === slug; }) : 0;
+  const idx = slug ? posts.findIndex(function (p) { return p.slug === slug; }) : 0;
   if (idx === -1) {
     articleEl.innerHTML = '<div class="article-body"><div class="empty-state">' +
-      '<i class="fa-solid fa-file-circle-question"></i>' +
       '<h3>Article not found</h3>' +
-      '<p>This article may have moved or the URL may be incomplete.</p>' +
+      '<p>This article may have moved.</p>' +
       '<a class="btn btn-primary" href="articles.html">Browse All ' + posts.length + ' Articles</a>' +
     '</div></div>';
     return;
@@ -42,19 +40,18 @@
 
   const post = posts[idx];
 
-  // Fetch full lazy-loaded article HTML
   let contentData;
   try {
-    const res = await fetch('data/content/' + encodeURIComponent(post.slug) + '.json');
+    const res = await fetch('data/content/' + encodeURIComponent(post.slug) + '.json?v=6');
     if (!res.ok) throw new Error('Not found');
     contentData = await res.json();
   } catch (err) {
-    articleEl.innerHTML = '<div class="article-body"><div class="empty-state"><h3>Could not load article content</h3><p>Please try refreshing the page.</p></div></div>';
+    articleEl.innerHTML = '<div class="article-body"><div class="empty-state"><h3>Could not load article</h3><p>Please try refreshing.</p></div></div>';
     return;
   }
 
-  // Update SEO metadata & JSON-LD schema dynamically (works on both github.io preview and custom domain)
-  const siteOrigin = location.origin || 'https://ashishsaini9795.github.io';
+  // Dynamic SEO metadata (works on both github.io preview and custom domain)
+  const siteOrigin = location.origin || 'https://drphysioiq.me';
   const canonicalUrl = siteOrigin + '/post.html?slug=' + encodeURIComponent(post.slug);
   document.title = post.title + ' | DrPhysioIQ';
   const descMeta = document.querySelector('meta[name="description"]');
@@ -86,22 +83,23 @@
   });
   document.head.appendChild(schemaEl);
 
-  // Breadcrumbs
   if (breadcrumbsEl) {
     breadcrumbsEl.innerHTML =
-      '<a href="index.html">Home</a> <span class="sep">/</span> ' +
-      '<a href="articles.html?cat=' + encodeURIComponent(post.category) + '">' + DP.escapeHtml(post.category) + '</a> <span class="sep">/</span> ' +
-      '<span>' + DP.escapeHtml(post.title.length > 52 ? post.title.slice(0, 50) + '…' : post.title) + '</span>';
+      '<a href="index.html">Home</a> <span>/</span> ' +
+      '<a href="articles.html?cat=' + encodeURIComponent(post.category) + '">' + DP.escapeHtml(post.category) + '</a> <span>/</span> ' +
+      '<span>' + DP.escapeHtml(post.title.length > 48 ? post.title.slice(0, 46) + '…' : post.title) + '</span>';
   }
 
-  // Labels markup
   const labelsHtml = (post.labels && post.labels.length)
     ? '<div class="article-labels">' + post.labels.map(function (l) {
         return '<a href="articles.html?q=' + encodeURIComponent(l) + '">#' + DP.escapeHtml(l) + '</a>';
       }).join('') + '</div>'
     : '';
 
-  // Render Article Header, Cover, Mobile TOC placeholder, Body, Labels, Disclaimer, Author
+  const exerciseAnimHtml = window.DrExerciseAnim
+    ? window.DrExerciseAnim.renderCard(window.DrExerciseAnim.matchKey(post), true)
+    : '';
+
   articleEl.innerHTML =
     '<header class="article-header">' +
       '<div class="article-badges">' +
@@ -111,16 +109,19 @@
       '<h1>' + DP.escapeHtml(post.title) + '</h1>' +
       '<div class="article-meta-bar">' +
         '<div class="article-meta">' +
-          '<span><i class="fa-regular fa-user"></i> ' + DP.escapeHtml(post.author) + '</span>' +
-          '<span><i class="fa-regular fa-calendar"></i> ' + DP.escapeHtml(post.dateFormatted) + '</span>' +
-          '<span><i class="fa-regular fa-clock"></i> ' + post.readingTime + ' min read</span>' +
-          '<span><i class="fa-regular fa-file-lines"></i> ' + post.wordCount.toLocaleString() + ' words</span>' +
+          '<span>' + DP.ICONS.clock + ' ' + post.readingTime + ' min read</span>' +
+          '<span>' + DP.escapeHtml(post.dateFormatted) + '</span>' +
+          '<span>' + post.wordCount.toLocaleString() + ' words</span>' +
         '</div>' +
         '<div class="reader-tools" aria-label="Reading tools">' +
-          '<button type="button" class="tool-btn" id="fontDown" title="Decrease text size" aria-label="Decrease text size">A-</button>' +
-          '<button type="button" class="tool-btn" id="fontUp" title="Increase text size" aria-label="Increase text size">A+</button>' +
-          '<button type="button" class="tool-btn" id="sharePostBtn" title="Share article"><i class="fa-solid fa-share-nodes"></i></button>' +
-          '<button type="button" class="tool-btn" id="printPostBtn" title="Print article"><i class="fa-solid fa-print"></i></button>' +
+          '<button type="button" class="tool-btn" id="fontDown" aria-label="Decrease font size">A-</button>' +
+          '<button type="button" class="tool-btn" id="fontUp" aria-label="Increase font size">A+</button>' +
+          '<button type="button" class="tool-btn" id="sharePostBtn" aria-label="Share article">' +
+            '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4m0-11-6.8 4"/></svg>' +
+          '</button>' +
+          '<button type="button" class="tool-btn" id="printPostBtn" aria-label="Print article">' +
+            '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>' +
+          '</button>' +
         '</div>' +
       '</div>' +
     '</header>' +
@@ -128,27 +129,25 @@
       '<img src="' + DP.escapeHtml(post.image) + '" alt="' + DP.escapeHtml(post.title) + '" width="960" height="540"/>' +
     '</figure>' +
     '<div id="tocMobileSlot"></div>' +
-    '<div class="article-body" id="articleBody">' + contentData.html + '</div>' +
+    '<div class="article-body" id="articleBody">' +
+      '<div id="exerciseAnimSlot">' + exerciseAnimHtml + '</div>' +
+      contentData.html +
+    '</div>' +
     labelsHtml +
     '<div class="medical-disclaimer">' +
-      '<strong><i class="fa-solid fa-circle-info"></i> Educational &amp; Medical Note:</strong> ' +
-      'This material is prepared for physiotherapy learning and general educational purposes. It does not replace an individualized assessment, diagnosis, or treatment plan from a qualified healthcare professional.' +
+      '<strong>Educational Note:</strong> This guide is for physiotherapy learning and general information. It does not replace individualized clinical assessment or advice.' +
     '</div>' +
     '<div class="author-box">' +
       '<div class="author-avatar" aria-hidden="true">AS</div>' +
       '<div class="author-info">' +
         '<h3>Ashish Kumar Saini</h3>' +
-        '<p>Founder &amp; Author of DrPhysioIQ. Creating structured BPT study notes, clinical special test guides, and evidence-based rehabilitation resources for students and health learners.</p>' +
+        '<p>Founder &amp; Author of DrPhysioIQ &mdash; creating clean BPT study notes, clinical special tests, and evidence-based rehab guides.</p>' +
       '</div>' +
     '</div>';
 
-  // Move mobile TOC container right under cover
   const mobileSlot = document.getElementById('tocMobileSlot');
-  if (mobileSlot && tocMobileWrap) {
-    mobileSlot.appendChild(tocMobileWrap);
-  }
+  if (mobileSlot && tocMobileWrap) mobileSlot.appendChild(tocMobileWrap);
 
-  // Wrap any bare tables in .table-wrap for clean mobile scrolling
   const bodyEl = document.getElementById('articleBody');
   if (bodyEl) {
     bodyEl.querySelectorAll('table').forEach(function (tbl) {
@@ -159,21 +158,31 @@
         wrap.appendChild(tbl);
       }
     });
+
+    // Move exercise animation nicely right before an Exercise/Rehab/Management heading if present
+    const exSlot = document.getElementById('exerciseAnimSlot');
+    if (exSlot) {
+      const headings = Array.from(bodyEl.querySelectorAll('h2, h3, .dp-sec-heading'));
+      const rehabH = headings.find(function (h) {
+        return /exercise|rehab|treatment|management|stretch|protocol|phase/i.test(h.textContent || '');
+      });
+      if (rehabH && rehabH.parentNode) {
+        rehabH.parentNode.insertBefore(exSlot, rehabH.nextSibling);
+      }
+    }
   }
 
-  // Auto-generate Table of Contents from headings (h2, h3, .dp-sec-heading)
+  // Auto-generate Table of Contents
   const headings = bodyEl ? Array.from(bodyEl.querySelectorAll('h2, h3, .dp-sec-heading')) : [];
   const tocItems = [];
   headings.forEach(function (h, i) {
-    // Skip empty headings or ones hidden inside .dp-note-header / .dp-toc-box
-    if (h.closest('.dp-note-header') || h.closest('.dp-toc-box')) return;
+    if (h.closest('.dp-note-header') || h.closest('.dp-toc-box') || h.closest('.ex-card')) return;
     const text = (h.textContent || '').replace(/\s+/g, ' ').trim();
     if (!text || text.length < 3 || text.length > 130) return;
     if (!h.id) {
       h.id = 'sec-' + i + '-' + text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
     }
-    const isSub = h.tagName === 'H3';
-    tocItems.push({ id: h.id, text: text, isSub: isSub, el: h });
+    tocItems.push({ id: h.id, text: text, isSub: h.tagName === 'H3', el: h });
   });
 
   if (tocItems.length >= 2) {
@@ -184,20 +193,14 @@
     if (tocMobile) tocMobile.innerHTML = tocHtml;
     if (tocDesktopWrap) tocDesktopWrap.hidden = false;
     if (tocMobileWrap) tocMobileWrap.hidden = false;
-
-    // Close mobile TOC on link click
     if (tocMobile) {
       tocMobile.addEventListener('click', function (e) {
         if (e.target.tagName === 'A' && tocMobileWrap) tocMobileWrap.open = false;
       });
     }
-
-    // Scroll-spy active highlight
     if ('IntersectionObserver' in window && tocDesktop) {
       const linkMap = {};
-      tocDesktop.querySelectorAll('a').forEach(function (a) {
-        linkMap[a.getAttribute('href').slice(1)] = a;
-      });
+      tocDesktop.querySelectorAll('a').forEach(function (a) { linkMap[a.getAttribute('href').slice(1)] = a; });
       const observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -206,7 +209,7 @@
             if (active) active.classList.add('active');
           }
         });
-      }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+      }, { rootMargin: '-76px 0px -70% 0px', threshold: 0 });
       tocItems.forEach(function (it) { observer.observe(it.el); });
     }
   } else {
@@ -223,70 +226,55 @@
     }, { passive: true });
   }
 
-  // Reader Tools: Font Size, Share, Print
-  let fontSize = 16.5;
+  // Font size, share & print
+  let fontSize = 16;
   try {
     const saved = parseFloat(localStorage.getItem('dp_font_size'));
-    if (saved >= 14 && saved <= 22) fontSize = saved;
+    if (saved >= 14 && saved <= 21) fontSize = saved;
   } catch (e) {}
   document.documentElement.style.setProperty('--article-font-size', fontSize + 'px');
 
   const fontUp = document.getElementById('fontUp');
   const fontDown = document.getElementById('fontDown');
-  if (fontUp) {
-    fontUp.addEventListener('click', function () {
-      fontSize = Math.min(22, fontSize + 1.5);
-      document.documentElement.style.setProperty('--article-font-size', fontSize + 'px');
-      try { localStorage.setItem('dp_font_size', String(fontSize)); } catch (e) {}
-    });
-  }
-  if (fontDown) {
-    fontDown.addEventListener('click', function () {
-      fontSize = Math.max(14, fontSize - 1.5);
-      document.documentElement.style.setProperty('--article-font-size', fontSize + 'px');
-      try { localStorage.setItem('dp_font_size', String(fontSize)); } catch (e) {}
-    });
-  }
+  if (fontUp) fontUp.addEventListener('click', function () {
+    fontSize = Math.min(21, fontSize + 1.5);
+    document.documentElement.style.setProperty('--article-font-size', fontSize + 'px');
+    try { localStorage.setItem('dp_font_size', String(fontSize)); } catch (e) {}
+  });
+  if (fontDown) fontDown.addEventListener('click', function () {
+    fontSize = Math.max(14, fontSize - 1.5);
+    document.documentElement.style.setProperty('--article-font-size', fontSize + 'px');
+    try { localStorage.setItem('dp_font_size', String(fontSize)); } catch (e) {}
+  });
 
   const shareBtn = document.getElementById('sharePostBtn');
-  if (shareBtn) {
-    shareBtn.addEventListener('click', async function () {
-      const url = location.href;
-      if (navigator.share) {
-        try { await navigator.share({ title: post.title, text: post.excerpt, url: url }); return; } catch (e) {}
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(url);
-          DP.showToast('Article link copied to clipboard!');
-          return;
-        } catch (e) {}
-      }
-      DP.showToast('Share URL: ' + url);
-    });
-  }
+  if (shareBtn) shareBtn.addEventListener('click', async function () {
+    const url = location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: post.title, text: post.excerpt, url: url }); return; } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(url); DP.showToast('Link copied'); return; } catch (e) {}
+    }
+    DP.showToast(url);
+  });
 
   const printBtn = document.getElementById('printPostBtn');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
 
-  // Previous / Next Article Navigation
+  // Prev / Next
   if (postNavEl) {
     const prevPost = idx > 0 ? posts[idx - 1] : null;
     const nextPost = idx < posts.length - 1 ? posts[idx + 1] : null;
     postNavEl.innerHTML =
-      (prevPost
-        ? '<a class="post-nav-card" href="post.html?slug=' + encodeURIComponent(prevPost.slug) + '"><small>&larr; Newer Article</small><strong>' + DP.escapeHtml(prevPost.title) + '</strong></a>'
-        : '<div></div>') +
-      (nextPost
-        ? '<a class="post-nav-card next" href="post.html?slug=' + encodeURIComponent(nextPost.slug) + '"><small>Previous Article &rarr;</small><strong>' + DP.escapeHtml(nextPost.title) + '</strong></a>'
-        : '<div></div>');
+      (prevPost ? '<a class="post-nav-card" href="post.html?slug=' + encodeURIComponent(prevPost.slug) + '"><small>&larr; Newer</small><strong>' + DP.escapeHtml(prevPost.title) + '</strong></a>' : '<div></div>') +
+      (nextPost ? '<a class="post-nav-card next" href="post.html?slug=' + encodeURIComponent(nextPost.slug) + '"><small>Previous &rarr;</small><strong>' + DP.escapeHtml(nextPost.title) + '</strong></a>' : '<div></div>');
   }
 
-  // Related Articles (same category first, excluding current)
+  // Related Articles
   if (relatedGrid) {
     const sameCat = posts.filter(function (p) { return p.slug !== post.slug && p.category === post.category; });
     const others = posts.filter(function (p) { return p.slug !== post.slug && p.category !== post.category; });
-    const related = sameCat.concat(others).slice(0, 3);
-    relatedGrid.innerHTML = related.map(DP.renderPostCard).join('');
+    relatedGrid.innerHTML = sameCat.concat(others).slice(0, 3).map(DP.renderPostCard).join('');
   }
 })();
