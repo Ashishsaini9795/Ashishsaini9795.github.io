@@ -140,8 +140,8 @@
     '<div class="author-box">' +
       '<div class="author-avatar" aria-hidden="true">AS</div>' +
       '<div class="author-info">' +
-        '<h3>Ashish Kumar Saini</h3>' +
-        '<p>Founder &amp; Author of DrPhysioIQ &mdash; creating clean BPT study notes, clinical special tests, and evidence-based rehab guides.</p>' +
+        '<h3>Dr. Ashish Kumar Saini, PT</h3>' +
+        '<p>Founder &amp; Lead Physiotherapist, Dr PHYSIO iQ &mdash; creating clean BPT study notes, clinical special tests, and evidence-based rehabilitation guides.</p>' +
       '</div>' +
     '</div>';
 

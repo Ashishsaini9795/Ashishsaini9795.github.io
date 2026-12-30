@@ -112,7 +112,8 @@
         html += '<div class="section-head" style="margin-bottom:18px;"><div><h2 class="section-title">' + DP.escapeHtml(yrObj.title) + '</h2><p class="section-desc">' + DP.escapeHtml(yrObj.subtitle) + '</p></div></div>';
         yrObj.subjects.forEach(function (subj, sIdx) {
           const topics = subj.topics.filter(function (t) {
-            return !q || t.toLowerCase().indexOf(q) !== -1 || subj.name.toLowerCase().indexOf(q) !== -1;
+            const label = typeof t === 'string' ? t : t.title;
+            return !q || label.toLowerCase().indexOf(q) !== -1 || subj.name.toLowerCase().indexOf(q) !== -1;
           });
           if (!topics.length) return;
           html += '<div class="subject-block">' +
@@ -122,14 +123,17 @@
             '</button>' +
             '<div class="subject-content"><div class="topic-list" style="margin-top:14px;">';
           topics.forEach(function (t, tIdx) {
+            const label = typeof t === 'string' ? t : t.title;
+            const url = (typeof t === 'object' && t.url) ? t.url : 'articles.html?q=' + encodeURIComponent(label.split(':')[0].split(' ')[0]);
+            const btnTxt = (typeof t === 'object' && t.published) ? 'Open Notes' : 'Search';
             const key = activeYear + '-' + sIdx + '-' + tIdx;
             const checked = !!doneMap[key];
             totalTopics++;
             if (checked) doneCount++;
             html += '<div class="topic-row' + (checked ? ' done' : '') + '">' +
               '<input type="checkbox" data-key="' + DP.escapeHtml(key) + '"' + (checked ? ' checked' : '') + ' aria-label="Mark completed"/>' +
-              '<span class="topic-title">' + DP.escapeHtml(t) + '</span>' +
-              '<a class="topic-link" href="articles.html?q=' + encodeURIComponent(t.split(':')[0].split(' ')[0]) + '">Search</a>' +
+              '<span class="topic-title">' + DP.escapeHtml(label) + '</span>' +
+              '<a class="topic-link" href="' + DP.escapeHtml(url) + '">' + btnTxt + '</a>' +
             '</div>';
           });
           html += '</div></div></div>';
@@ -147,10 +151,10 @@
     // Related published articles for this year
     if (relatedNotesGrid) {
       const rel = posts.filter(function (p) {
-        if (activeYear === 'Final Year') return p.category === 'Study Notes';
+        if (activeYear === 'First Year') return p.bptYear === 'First Year';
+        if (activeYear === 'Final Year') return p.category === 'Study Notes' && p.bptYear === 'Final Year';
         if (activeYear === 'Third Year') return p.category === 'Special Tests' || p.bptYear === 'Third Year';
-        if (activeYear === 'Second Year') return p.bptYear === 'Second Year';
-        return p.title.toLowerCase().indexOf('neuroanatomy') !== -1 || p.category === 'Special Tests';
+        return p.bptYear === 'Second Year';
       }).slice(0, 6);
       relatedNotesGrid.innerHTML = rel.map(DP.renderPostCard).join('');
     }

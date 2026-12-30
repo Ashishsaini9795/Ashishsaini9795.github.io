@@ -1,5 +1,5 @@
-/* Dr PHYSIO iQ PWA Service Worker — v7 Network-First */
-const CACHE_NAME = 'drphysioiq-v8';
+/* Dr PHYSIO iQ PWA Service Worker — v9 Network-First */
+const CACHE_NAME = 'drphysioiq-v9';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -9,18 +9,21 @@ const CORE_ASSETS = [
   '/post.html',
   '/about.html',
   '/contact.html',
-  '/css/style.css?v=8',
-  '/js/app.js?v=7',
-  '/js/home.js?v=7',
-  '/js/post.js?v=8',
-  '/js/exercise-anim.js?v=7',
-  '/js/articles.js?v=7',
-  '/js/study-notes.js?v=7',
+  '/css/style.css?v=9',
+  '/js/app.js?v=9',
+  '/js/home.js?v=9',
+  '/js/post.js?v=9',
+  '/js/exercise-anim.js?v=9',
+  '/js/articles.js?v=9',
+  '/js/study-notes.js?v=9',
   '/assets/icons/logo-circle.png',
   '/assets/icons/grad-cap.png',
   '/assets/images/hero-books.png',
   '/assets/images/bg-aqua-waves.jpg',
-  '/data/posts.json?v=7',
+  '/assets/images/upper-limb-bones.jpg',
+  '/assets/images/nmj-muscle-fiber.jpg',
+  '/assets/images/biomechanics-planes.jpg',
+  '/data/posts.json?v=9',
   '/manifest.json'
 ];
 

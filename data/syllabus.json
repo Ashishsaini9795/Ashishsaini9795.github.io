@@ -528,35 +528,91 @@
         {
           "name": "Human Anatomy",
           "topics": [
-            "Upper & lower limb osteology and myology",
-            "Brachial plexus, lumbar & sacral plexuses",
-            "Neuroanatomy: brain, brainstem & spinal tracts",
-            "Cardiorespiratory & visceral anatomy"
+            {
+              "title": "Upper & lower limb osteology and myology",
+              "url": "post.html?slug=bpt-1st-year-brachial-plexus-upper-limb-anatomy",
+              "published": true
+            },
+            {
+              "title": "Brachial plexus, roots-to-branches & Erb’s/Klumpke’s palsy",
+              "url": "post.html?slug=bpt-1st-year-brachial-plexus-upper-limb-anatomy",
+              "published": true
+            },
+            {
+              "title": "Neuroanatomy: brain, brainstem, spinal tracts & UMN vs LMN",
+              "url": "post.html?slug=bpt-1st-year-neuroanatomy-brain-spinal-tracts",
+              "published": true
+            },
+            {
+              "title": "Cardiorespiratory & visceral anatomy",
+              "url": "post.html?slug=bpt-1st-year-cardiorespiratory-physiology-lung-volumes",
+              "published": true
+            }
           ]
         },
         {
           "name": "Human Physiology",
           "topics": [
-            "Neuromuscular junction & muscle contraction",
-            "Cardiovascular dynamics & ECG basics",
-            "Respiratory mechanics & gas exchange",
-            "Autonomic nervous system & pain pathways"
+            {
+              "title": "Neuromuscular junction & sliding filament muscle contraction",
+              "url": "post.html?slug=bpt-1st-year-neuromuscular-junction-muscle-physiology",
+              "published": true
+            },
+            {
+              "title": "Cardiovascular dynamics, cardiac output & ECG basics",
+              "url": "post.html?slug=bpt-1st-year-cardiorespiratory-physiology-lung-volumes",
+              "published": true
+            },
+            {
+              "title": "Respiratory mechanics & normal lung volumes/capacities",
+              "url": "post.html?slug=bpt-1st-year-cardiorespiratory-physiology-lung-volumes",
+              "published": true
+            },
+            {
+              "title": "Autonomic nervous system & pain pathways",
+              "url": "post.html?slug=bpt-1st-year-neuroanatomy-brain-spinal-tracts",
+              "published": true
+            }
           ]
         },
         {
           "name": "Biochemistry & Nutrition",
           "topics": [
-            "Carbohydrate, lipid & protein metabolism",
-            "Vitamins, minerals & bone health",
-            "Energy systems in exercise & recovery"
+            {
+              "title": "Three exercise energy systems (ATP-PCr, Glycolysis, Aerobic)",
+              "url": "post.html?slug=bpt-1st-year-biochemistry-energy-systems-nutrition",
+              "published": true
+            },
+            {
+              "title": "Vitamins, minerals, collagen & bone healing nutrition",
+              "url": "post.html?slug=bpt-1st-year-biochemistry-energy-systems-nutrition",
+              "published": true
+            },
+            {
+              "title": "Carbohydrate, lipid & protein metabolism",
+              "url": "post.html?slug=bpt-1st-year-biochemistry-energy-systems-nutrition",
+              "published": true
+            }
           ]
         },
         {
-          "name": "Psychology & Sociology",
+          "name": "Biomechanics Foundations",
           "topics": [
-            "Patient communication & therapeutic rapport",
-            "Pain psychology & behavioral motivation",
-            "Healthcare sociology & community determinants"
+            {
+              "title": "Cardinal anatomical planes, axes & primary motions",
+              "url": "post.html?slug=bpt-1st-year-biomechanics-planes-axes-levers",
+              "published": true
+            },
+            {
+              "title": "1st, 2nd & 3rd class human levers (F-L-E rule)",
+              "url": "post.html?slug=bpt-1st-year-biomechanics-planes-axes-levers",
+              "published": true
+            },
+            {
+              "title": "Convex–concave rule & arthrokinematics basics",
+              "url": "post.html?slug=bpt-1st-year-biomechanics-planes-axes-levers",
+              "published": true
+            }
           ]
         }
       ]

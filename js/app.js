@@ -139,7 +139,7 @@ window.DrPhysio = (function () {
 
   async function loadPosts() {
     if (cachedPosts) return cachedPosts;
-    const res = await fetch('data/posts.json?v=7');
+    const res = await fetch('data/posts.json?v=9');
     if (!res.ok) throw new Error('Failed to load posts');
     const data = await res.json();
     cachedPosts = data.posts || [];
